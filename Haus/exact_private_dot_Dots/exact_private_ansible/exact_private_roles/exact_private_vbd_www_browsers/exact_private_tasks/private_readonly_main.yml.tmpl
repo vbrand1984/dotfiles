@@ -14,8 +14,8 @@
 - name: Opera
   ansible.builtin.import_tasks: deb_opera.yml
 
-# - name: Desktop | Browsers | Librewolf
-#   ansible.builtin.import_tasks: deb_librewolf.yml
+- name: Desktop | Browsers | Librewolf
+  ansible.builtin.import_tasks: deb_librewolf.yml
 
 - name: Browsers installation and configuration
   tags: [packages, desktop, www_browsers]

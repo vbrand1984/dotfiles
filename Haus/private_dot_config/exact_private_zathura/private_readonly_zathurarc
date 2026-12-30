@@ -6,3 +6,9 @@ set recolor-darkcolor "#080808"
 set default-bg "#50494a"
 
 set statusbar-page-percent true
+
+# copy selection to system clipboard
+set selection-clipboard clipboard
+
+# Use basename of the file in the window title.
+set window-title-basename true

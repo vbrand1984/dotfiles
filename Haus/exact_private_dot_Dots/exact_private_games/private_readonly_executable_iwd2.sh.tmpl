@@ -1,0 +1,35 @@
+# chezmoi:template: left-delimiter={@' right-delimiter='@}
+{@'- /* vim: set ft=sh: */ -'@}
+
+{@'- if and .sys.isDesktopRig (ne .dir.userData .dir.userDataDefault) -'@}
+#!/bin/sh
+#
+{@' includeTemplate .tmpl.msg.managedByChezmoi . | comment "# " '@}
+
+{@'- $defaults := include (joinPath .dir.chezmoiEncrypted "defaults.yaml.age") | decrypt | fromYaml '@}
+{@'- $game := $defaults.games.iwd2 '@}
+wine_prefix={@' joinPath .chezmoi.homeDir $game.prefix | shellQuote'@}
+game_dir={@' joinPath `${wine_prefix}` $game.gameDir | quote '@}
+game_binary={@' $game.gameExecutable | shellQuote '@}
+game_workspace={@' .misc.gameWorkspace '@}
+
+# Screen resolutions
+sway_output='HDMI-A-1'
+std_res='1920x1080@75Hz'
+game_res='1600x900@60Hz'
+
+
+if [ ! -r "${game_dir}/${game_binary}" ] ; then
+	echo "There is no '${game_binary}' in ${game_dir}! Exiting."
+	exit 1
+fi
+
+cd "${game_dir}"
+
+#xrandr --size 1280x720
+swaymsg workspace "${game_workspace}"
+swaymsg output "${sway_output}" mode "${game_res}"
+taskset -a --cpu-list '2' env DISPLAY= WINEPREFIX="${wine_prefix}" wine "${game_binary}"
+swaymsg output "${sway_output}" mode "${std_res}"
+#xrandr --size 1920x1080
+{@'- end '@}

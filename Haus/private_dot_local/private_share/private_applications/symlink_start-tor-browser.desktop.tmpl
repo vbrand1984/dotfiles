@@ -1,0 +1,7 @@
+{{- if .sys.isBrandsPrivate -}}
+{{-		$theData := include (joinPath .dir.chezmoiEncrypted "defaults.yaml.age") | decrypt | fromYaml -}}
+{{-		$launcher := (joinPath .chezmoi.homeDir $theData.torBrowserLauncher) -}}
+{{-		if stat $launcher -}}
+{{-			$launcher -}}
+{{-		end -}}
+{{- end -}}

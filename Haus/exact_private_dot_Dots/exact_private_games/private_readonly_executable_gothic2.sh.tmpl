@@ -1,0 +1,24 @@
+# chezmoi:template: left-delimiter={@' right-delimiter='@}
+{@'- /* vim: set ft=sh: */ -'@}
+
+{@'- if and .sys.isDesktopRig (ne .dir.userData .dir.userDataDefault) -'@}
+#!/bin/sh
+#
+{@' includeTemplate .tmpl.msg.managedByChezmoi . | comment "# " '@}
+
+wine_prefix="${HOME}/Games/SSD/Gothic2"
+game_dir="${wine_prefix}/drive_c/Gothic II/System"
+game_binary="GothicStarter.exe"
+game_options="-game:G2a_NR_ScriptPatch_v32.ini"
+game_workspace={@' .misc.specWorkspace '@}
+
+if [ ! -r "${game_dir}/${game_binary}" ] ; then
+	echo "There is no '${game_binary}' in ${game_dir}! Exiting."
+	exit 1
+fi
+
+cd "${game_dir}"
+
+swaymsg workspace "${game_workspace}"
+taskset --cpu-list "1-$(( `nproc` - 1 ))" env LANG=ru_RU.UTF-8 DISPLAY= WINEPREFIX="${wine_prefix}" wine "${game_binary}" "${game_options}"
+{@'- end '@}

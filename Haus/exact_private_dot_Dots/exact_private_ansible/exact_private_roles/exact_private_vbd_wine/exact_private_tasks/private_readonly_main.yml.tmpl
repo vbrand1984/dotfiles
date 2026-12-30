@@ -96,6 +96,25 @@
         default_release: "{{ ansible_facts['distribution_release'] }}-backports"
         state: latest # noqa: package-latest
         install_recommends: false
+      when:
+        - vbd_wine_pkgs['deb_backports'] is defined
+        - vbd_wine_pkgs['deb_backports'] | length > 0
+
+    - name: Install WineHQ (stable)
+      become: true
+      ansible.builtin.apt:
+        package: "{{ vbd_wine_pkgs['deb_stable'] }}"
+        state: present
+        install_recommends: false
+      when:
+        - vbd_wine_pkgs['deb_stable'] is defined
+        - vbd_wine_pkgs['deb_stable'] | length > 0
+
+    - name: Disable the ``winbind'' service
+      become: true
+      ansible.builtin.service:
+        name: winbind
+        enabled: false
 
 {@'- /* }}} */'@}
 {@'- /* {{{ Void */'@}

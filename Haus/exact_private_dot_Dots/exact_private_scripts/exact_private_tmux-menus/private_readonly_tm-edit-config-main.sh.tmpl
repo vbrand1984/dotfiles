@@ -10,17 +10,22 @@
 
 {@'- $shell := "/bin/sh -e" '@}
 {@'- $editApply := "edit --apply" '@}
+{@'- $dirMenus := joinPath .chezmoi.homeDir .dir.tmuxMenus '@}
 
 exec tmux display-menu -T ' Edit config files ' -x C -y C \
 	'Edit conky.conf'	'y' "new-window -n 'conky.conf'	{@' cat .chezmoi.executable $editApply (joinPath .chezmoi.homeDir `.config/conky/conky.conf`) | squote '@}" \
 	'Edit vimrc'		'v' "new-window -n 'vimrc'		{@' cat .cmd.editor (joinPath .chezmoi.sourceDir `.chezmoitemplates` .tmpl.configFiles.vimRc) | squote '@}" \
 	'Edit sway config'	's' "new-window -n 'sway'		{@' cat .chezmoi.executable $editApply (joinPath .chezmoi.homeDir `.config/sway/config`) | squote '@}" \
 	'Edit fonts.conf'	'f' "new-window -n 'fonts.conf'	{@' cat .chezmoi.executable $editApply (joinPath .chezmoi.homeDir `.config/fontconfig/fonts.conf`) | squote '@}" \
+{@'- if .sys.isBrandsPrivate '@}
+	'Edit defaults.yaml' \
+		'e' "new-window -n 'defaults.yaml' {@' cat .chezmoi.executable `edit-encrypted` (joinPath .dir.chezmoiEncrypted `defaults.yaml.age`) | squote '@}" \
+{@'- end '@}
 	'' \
-	'bash...'			'b' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-bash.sh`)		| squote '@}" \
-	'chezmoi...'		'c' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-chezmoi.sh`)	| squote '@}" \
-	'dunst...'			'd' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-dunst.sh`)		| squote '@}" \
-	'git...'			'g' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-git.sh`)		| squote '@}" \
-	'Terminal...'		't' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-terminal.sh`)	| squote '@}" \
-	'Waybar...'			'w' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-waybar.sh`)		| squote '@}" \
-	'Wlogout...'		'l' "run-shell {@' cat $shell (joinPath .chezmoi.homeDir .dir.tmuxMenus `tm-edit-config-wlogout.sh`)	| squote '@}"
+	'bash...'			'b' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-bash.sh`)		| squote '@}" \
+	'chezmoi...'		'c' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-chezmoi.sh`)	| squote '@}" \
+	'dunst...'			'd' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-dunst.sh`)	| squote '@}" \
+	'git...'			'g' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-git.sh`)		| squote '@}" \
+	'Terminal...'		't' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-terminal.sh`)	| squote '@}" \
+	'Waybar...'			'w' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-waybar.sh`)	| squote '@}" \
+	'Wlogout...'		'l' "run-shell {@' cat $shell (joinPath $dirMenus `tm-edit-config-wlogout.sh`)	| squote '@}"

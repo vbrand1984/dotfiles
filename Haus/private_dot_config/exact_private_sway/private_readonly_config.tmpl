@@ -36,6 +36,11 @@ set $cmd_lock_screen [@ .cmd.wayland.lockScreen @]
 set $xorg_symbol 
 set $xorg_emblem <span color='#e9c278'>[$xorg_symbol]</span>
 
+# Workspace where games are landed
+set $game_workspace [@ .misc.gameWorkspace @]
+# Special workspace for some game launchers
+set $spec_workspace [@ .misc.specWorkspace @]
+
 # }}} (Variables)
 # {{{ Various settings (background, keyboard layout, etc.)
 
@@ -242,6 +247,10 @@ bindsym $mod+KP_Insert workspace number 10
 bindsym $mod+Alt+Left workspace prev
 bindsym $mod+Alt+Right workspace next
 
+# Super-Alt-H/L: Ditto
+bindsym --to-code $mod+Alt+h workspace prev
+bindsym --to-code $mod+Alt+l workspace next
+
 # Super+Mouse wheel up/down: switch to the previous/next workspace
 bindsym --whole-window $mod+button4 workspace prev
 bindsym --whole-window $mod+button5 workspace next
@@ -416,7 +425,7 @@ bindsym --to-code $mod+grave exec /bin/sh -- [@ joinPath .chezmoi.homeDir .dir.l
 
 # }}}
 # }}} (Key bindings)
-# {{{ Application rules
+# {{{ Application Rules
 
 default_floating_border normal 2
 for_window [window_type="dialog"] floating enable, border normal
@@ -447,12 +456,35 @@ for_window [app_id="galculator"] floating enable
 for_window [app_id="gtk3-widget-factory"] floating enable
 for_window [app_id="org.gtk.WidgetFactory4"] floating enable
 
-# Games
-for_window [app_id="paradox-launcher*"] floating enable, border none
-for_window [app_id="grim dawn.exe"] move window to workspace number 8
-#assign [app_id="grim dawn.exe"] workspace number 8
+# {{{ Games
 
-# }}} (Theme setup)
+# Wine Desktop
+for_window [title="Wine Desktop" class="explorer\.exe"] inhibit_idle fullscreen, fullscreen enable
+assign [title="Wine Desktop" class="explorer\.exe"] workspace number $game_workspace
+
+# Paradox Launcher
+for_window [app_id="paradox-launcher*"] floating enable, border none
+
+# Pathfinder: Kingmaker
+assign [class="Kingmaker"] workspace number $game_workspace
+for_window [class="Kingmaker"] inhibit_idle fullscreen
+
+# Gothic II
+assign [app_id="gothicstarter\.exe"] workspace number $spec_workspace
+assign [app_id="gothic2\.exe"] workspace number $game_workspace
+for_window [app_id="gothic2\.exe"] inhibit_idle fullscreen
+
+# Icewind Dale II
+assign [app_id="iwd2\.exe"] workspace number $game_workspace
+for_window [app_id="iwd2\.exe"] inhibit_idle fullscreen
+
+# Grim Dawn
+for_window [app_id="grim dawn\.exe"] inhibit_idle fullscreen 
+assign [app_id="grim dawn\.exe"] workspace number $game_workspace
+
+# }}} (Games)
+
+# }}} (Application Rules)
 # {{{ Titlebars setup
 
 # {{{ General settings
@@ -506,6 +538,7 @@ for_window [app_id="geeqie"] title_format "<span color='#c2c85d'>$icon_image_vie
 # Messengers
 for_window [app_id="telegram"] title_format "<span color='#28a4e2'></span> $win_title_text"
 for_window [app_id="teleguard_desktop"] title_format "<span color='#db3f83'></span> $win_title_text"
+for_window [class="zoom"] title_format "<span color='#d9d6ce'></span> $win_title_text"
 
 # Varia
 for_window [app_id="amule"] title_format "<span color='#c78b52'></span> $win_title_text"
@@ -674,5 +707,5 @@ client.focused_inactive	#464544			#252321			#8b8589			#3b5b4c		#1a2a22
 
 # }}} (Color scheme)
 
-#include /etc/sway/config.d/*
+include /etc/sway/config.d/*
 

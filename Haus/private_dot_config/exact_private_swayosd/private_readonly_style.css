@@ -1,8 +1,8 @@
 window#osd {
 	padding: 12px 20px;
 	border-radius: 999px;
-	border: 4px solid shade(@theme_bg_color, 0.67);
-	background: shade(@theme_bg_color, 0.95);
+	border: 4px solid shade(#d9d6ce, 0.67);
+	background: shade(#d9d6ce, 0.95);
 }
 
 window#osd #container {
@@ -11,7 +11,7 @@ window#osd #container {
 
 window#osd image,
 window#osd label {
-	color: @theme_fg_color;
+	color: #252321;
 }
 
 window#osd progressbar:disabled,
@@ -30,13 +30,13 @@ window#osd trough {
 	min-height: inherit;
 	border-radius: inherit;
 	border: none;
-	background: alpha(@theme_fg_color, 0.5);
+	background: alpha(#252321, 0.5);
 }
 
 window#osd progress {
 	min-height: inherit;
 	border-radius: inherit;
 	border: none;
-	background: @theme_fg_color;
+	background: #252321;
 }
 

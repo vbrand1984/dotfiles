@@ -139,6 +139,7 @@ augroup certain_config_files
 	autocmd BufRead,BufNewFile *sway/*config{,.tmpl} setlocal filetype=swayconfig
 	autocmd BufRead,BufNewFile *swaylock/*config{,.tmpl} setlocal filetype=cfg
 	autocmd BufRead,BufNewFile *tint2rc.*,*xsettingsd.tmpl,*xsettingsd.conf* setlocal filetype=conf
+	autocmd BufRead,BufNewFile *zathurarc{,.tmpl} setlocal filetype=zathurarc
 	autocmd BufRead,BufNewFile .ansible-lint,*dot_ansible-lint setlocal filetype=yaml
 	autocmd BufRead,BufNewFile .chezmoi{ignore,remove}{,.tmpl} setlocal filetype=cfg
 	autocmd BufRead,BufNewFile .profile,*dot_profile* setlocal filetype=sh

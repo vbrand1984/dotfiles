@@ -1,0 +1,31 @@
+# chezmoi:template: left-delimiter={@' right-delimiter='@}
+{@'- /* vim: set ft=sh: */ -'@}
+
+{@'- if and .sys.isDesktopRig (ne .dir.userData .dir.userDataDefault) -'@}
+#!/bin/sh
+
+{@' includeTemplate .tmpl.msg.managedByChezmoi . | comment "# " '@}
+
+game_dir="${HOME}/Games/Pathfinder Kingmaker/Pathfinder - Kingmaker - Enhanced Plus Edition"
+game_file="run.sh"
+game_workspace={@' .misc.gameWorkspace '@}
+
+if [ ! -x "${game_dir}/${game_file}" ] ; then
+	echo "There is no executable '${game_file}' in ${game_dir}! Exiting."
+	exit 1
+fi
+
+cd "${game_dir}"
+
+i=1
+ncores=$(nproc)
+cores_line=''
+
+while [ $i -le $ncores ] ; do
+    [ -n "${cores_line}" ] && cores_line="${cores_line},${i}" || cores_line="${i}"
+    i=$(( i + 2 ))
+done
+
+swaymsg workspace "${game_workspace}"
+taskset --cpu-list "${cores_line}" "./${game_file}"
+{@'- end '@}

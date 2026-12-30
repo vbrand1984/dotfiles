@@ -9,6 +9,13 @@
 wine_prefix="${HOME}/Games/Arcanum"
 game_dir="${wine_prefix}/drive_c/Arcanum"
 game_binary="Arcanum.exe"
+game_workspace={@' .misc.gameWorkspace '@}
+
+# Screen resolutions
+sway_output='HDMI-A-1'
+std_res='1920x1080@75Hz'
+game_res='1280x720@60Hz'
+
 
 if [ ! -r "${game_dir}/${game_binary}" ] ; then
 	echo "There is no '${game_binary}' in ${game_dir}! Exiting."
@@ -18,6 +25,9 @@ fi
 cd "${game_dir}"
 
 #xrandr --size 1280x720
-taskset --cpu-list "1-$(( `nproc` - 1 ))" env DISPLAY= WINEPREFIX="${wine_prefix}" wine "${game_binary}" "/nocommit"
+swaymsg workspace "${game_workspace}"
+swaymsg output "${sway_output}" mode "${game_res}"
+taskset --cpu-list "1-$(( `nproc` - 1 ))" env DISPLAY= WINEPREFIX="${wine_prefix}" wine "${game_binary}"
+swaymsg output "${sway_output}" mode "${std_res}"
 #xrandr --size 1920x1080
 {@'- end '@}
